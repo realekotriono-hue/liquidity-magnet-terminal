@@ -34,5 +34,4 @@ export function normalizeYahooChart(result,{timeframe,limit=500,now=Date.now(),s
  for(let i=0;i<timestamps.length;i++){const time=Number(timestamps[i])*1000,open=quote.open?.[i],high=quote.high?.[i],low=quote.low?.[i],close=quote.close?.[i],volume=quote.volume?.[i]??0;if(![time,open,high,low,close].every(Number.isFinite)||time+interval>now||high<low||high<Math.max(open,close)||low>Math.min(open,close))continue;candles.push({time,open,high,low,close,volume:Number.isFinite(volume)?volume:0});}
  candles.sort((a,b)=>a.time-b.time);return{symbol:"XAUUSD",providerSymbol:result.meta?.symbol??"XAUUSD=X",timeframe,source,marketType,currency:result.meta?.currency??"USD",exchangeTimezone:result.meta?.exchangeTimezoneName??null,fetchedAt:now,candles:candles.slice(-limit)};
 }
-export function timeframeMs(tf){const m=/^(\\d+)(m|h|d)$/.exec(tf);if(!m)throw Error("Invalid timeframe: "+tf);return Number(m[1])*(m[2]==="m"?60000:m[2]==="h"?3600000:86400000);}
 export function timeframeMs(tf){const m=/^([0-9]+)(m|h|d)$/.exec(tf);if(!m)throw Error("Invalid timeframe: "+tf);return Number(m[1])*(m[2]==="m"?60000:m[2]==="h"?3600000:86400000);}
